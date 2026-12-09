@@ -18,6 +18,11 @@ Optional:
         - precision (optional)
         - scale (optional)
         - type (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -37,6 +42,12 @@ EOT
       scale     = optional(number)
       type      = optional(string)
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
